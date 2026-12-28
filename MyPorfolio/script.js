@@ -1,15 +1,56 @@
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
 
+const mobileNavigation = window.matchMedia('(max-width: 768px)');
+
+function setMobileMenu(open) {
+    const expanded = mobileNavigation.matches && open;
+    hamburger.classList.toggle('active', expanded);
+    navMenu.classList.toggle('active', expanded);
+    hamburger.setAttribute('aria-expanded', String(expanded));
+    navMenu.inert = mobileNavigation.matches && !expanded;
+}
+
+function resetNavigation() {
+    const focusedInMenu = navMenu.contains(document.activeElement);
+    setMobileMenu(false);
+    if (mobileNavigation.matches && focusedInMenu) {
+        hamburger.focus({ preventScroll: true });
+    }
+}
+
 hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navMenu.classList.toggle('active');
+    const open = hamburger.getAttribute('aria-expanded') !== 'true';
+    setMobileMenu(open);
+    if (open) {
+        navMenu.querySelector('a')?.focus({ preventScroll: true });
+    } else {
+        hamburger.focus({ preventScroll: true });
+    }
 });
 
-document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
-    hamburger.classList.remove('active');
-    navMenu.classList.remove('active');
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && hamburger.getAttribute('aria-expanded') === 'true') {
+        event.preventDefault();
+        setMobileMenu(false);
+        hamburger.focus({ preventScroll: true });
+    }
+});
+
+document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', () => {
+    if (!mobileNavigation.matches) return;
+    setMobileMenu(false);
+    const section = document.getElementById(link.hash.slice(1));
+    if (section) {
+        if (!section.hasAttribute('tabindex')) section.setAttribute('tabindex', '-1');
+        section.focus({ preventScroll: true });
+    } else {
+        hamburger.focus({ preventScroll: true });
+    }
 }));
+
+mobileNavigation.addEventListener('change', resetNavigation);
+resetNavigation();
 
 // Header Scroll Effect
 const header = document.getElementById('header');

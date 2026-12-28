@@ -157,7 +157,7 @@ header.scrolled {
     font-weight: 600;
     font-size: 1rem;
     color: var(--dark);
-    transition: var(--transition);
+    transition: color 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     position: relative;
 }
 
@@ -183,10 +183,20 @@ header.scrolled {
 .hamburger {
     display: none;
     cursor: pointer;
-    width: 30px;
-    height: 22px;
+    width: 44px;
+    height: 44px;
+    padding: 11px 7px;
+    border: 0;
+    background: transparent;
     flex-direction: column;
     justify-content: space-between;
+    position: relative;
+    z-index: 1;
+}
+
+.hamburger:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
 }
 
 .hamburger span {
@@ -208,18 +218,20 @@ header.scrolled {
         position: fixed;
         top: 0;
         right: -100%;
+        visibility: hidden;
         width: 70%;
         height: 100vh;
         background: white;
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        transition: var(--transition);
+        transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
     }
 
     .nav-menu.active {
         right: 0;
+        visibility: visible;
     }
 
     .nav-item {
