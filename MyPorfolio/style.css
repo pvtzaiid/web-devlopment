@@ -693,6 +693,20 @@ header.scrolled {
     margin-bottom: 25px;
 }
 
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.contact-demo-note {
+    margin-bottom: 20px;
+}
+
+.contact-status:not(:empty) {
+    margin-top: 16px;
+}
+
 .form-control {
     width: 100%;
     padding: 15px;
