@@ -119,10 +119,13 @@ window.addEventListener('scroll', animateOnScroll);
 window.addEventListener('scroll', animateSkills);
 window.addEventListener('load', animateOnScroll);
 
-// Form Submission (Prevent Default for Demo)
+// Demo only: validate the draft without sending or clearing it.
 const contactForm = document.querySelector('.contact-form');
+const contactStatus = document.getElementById('contact-status');
 contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    alert('Thank you for your message! We’ll get back to you soon.');
-    contactForm.reset();
+    contactStatus.textContent = 'Draft checked. Nothing was sent. Use the contact links to reach me.';
+});
+contactForm.addEventListener('input', () => {
+    contactStatus.textContent = '';
 });

@@ -217,20 +217,26 @@
                         </div>
                     </div>
                 </div>
-                <form class="contact-form">
+                <form class="contact-form" aria-describedby="contact-demo-note">
+                    <p id="contact-demo-note" class="contact-demo-note">This is a demo form. Messages are not sent or saved. To contact me, use the email or phone link.</p>
                     <div class="form-group">
-                        <input type="text" class="form-control" placeholder="Your Name" required>
+                        <label for="contact-name">Name</label>
+                        <input id="contact-name" type="text" class="form-control" placeholder="Your Name" required>
                     </div>
                     <div class="form-group">
-                        <input type="email" class="form-control" placeholder="Your Email" required>
+                        <label for="contact-email">Email</label>
+                        <input id="contact-email" type="email" class="form-control" placeholder="Your Email" required>
                     </div>
                     <div class="form-group">
-                        <input type="text" class="form-control" placeholder="Subject">
+                        <label for="contact-subject">Subject (optional)</label>
+                        <input id="contact-subject" type="text" class="form-control" placeholder="Subject">
                     </div>
                     <div class="form-group">
-                        <textarea class="form-control" placeholder="Your Message" required></textarea>
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" class="form-control" placeholder="Your Message" required></textarea>
                     </div>
-                    <button type="submit" class="btn">Send Message</button>
+                    <button type="submit" class="btn">Check draft</button>
+                    <p id="contact-status" class="contact-status" role="status"></p>
                 </form>
             </div>
         </div>
